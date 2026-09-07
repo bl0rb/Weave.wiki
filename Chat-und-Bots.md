@@ -1,26 +1,26 @@
 Diese Seite ordnet ein, wie aus einer Frage im Chat eine belegte Antwort wird
 und woher die Bots stammen, die dabei antworten. Sie ersetzt keine der
 massgeblichen Beschreibungen: der Ablauf steht feldgenau in
-[`contracts/internal-chat.md`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/internal-chat.md),
+[`contracts/internal-chat.md`](https://github.com/bl0rb/Weave/blob/main/contracts/internal-chat.md),
 die Bot-Konfiguration in
-[`services/runtime/README.md`](https://github.com/bl0rb/Weave-Tools/blob/main/services/runtime/README.md),
+[`services/runtime/README.md`](https://github.com/bl0rb/Weave/blob/main/services/runtime/README.md),
 die Betriebsseite in
-[`docs/betrieb.md`](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md).
+[`docs/betrieb.md`](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md).
 
 ## Wer was tut
 
 Vier Dienste sind an einem Chat-Turn beteiligt, in dieser Reihenfolge.
 
-- **Weave Chat** ([`services/chat`](https://github.com/bl0rb/Weave-Tools/blob/main/services/chat/README.md))
+- **Weave Chat** ([`services/chat`](https://github.com/bl0rb/Weave/blob/main/services/chat/README.md))
   ist die Weboberfläche. Sie hat keine Datenbank und genau einen Upstream: das
   Gateway. Sie ruft weder Runtime noch Retrieval direkt auf.
-- **Weave-API** ([`services/api`](https://github.com/bl0rb/Weave-Tools/blob/main/services/api/README.md))
+- **Weave-API** ([`services/api`](https://github.com/bl0rb/Weave/blob/main/services/api/README.md))
   ist das Gateway: Anmeldung, Rate-Limit, Konversations-Verlauf in PostgreSQL.
   Chat-Intelligenz gehört ausdrücklich nicht dazu.
-- **Weave-Runtime** ([`services/runtime`](https://github.com/bl0rb/Weave-Tools/blob/main/services/runtime/README.md))
+- **Weave-Runtime** ([`services/runtime`](https://github.com/bl0rb/Weave/blob/main/services/runtime/README.md))
   ist der Bot-Orchestrator: Intent-Routing, Bot-Auswahl, Rechte-Schnittmenge,
   LLM-Aufruf, Response Guard. Sie ist zustandslos und speichert nichts.
-- **Weave-Retrieval** ([`services/retrieval`](https://github.com/bl0rb/Weave-Tools/blob/main/services/retrieval/README.md))
+- **Weave-Retrieval** ([`services/retrieval`](https://github.com/bl0rb/Weave/blob/main/services/retrieval/README.md))
   ist die Suche. Sie wird nur aufgerufen, wenn der Turn sie tatsächlich braucht.
 
 Die Trennung ist der Grund dafür, dass ein Fehlerbild oft weit vom Symptom
@@ -28,7 +28,7 @@ entfernt liegt: eine Antwort ohne Quellen kann eine Router-Entscheidung sein,
 eine leere Rechte-Schnittmenge, ein leerer Index oder eine nicht erreichbare
 Suche. Der `trace`, den jede Antwort mitliefert, unterscheidet diese Fälle;
 wie man ihn liest, steht in
-[docs/betrieb.md, Abschnitt 10](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest).
+[docs/betrieb.md, Abschnitt 10](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest).
 
 ## Von der Frage zur belegten Antwort
 
@@ -76,7 +76,7 @@ Weave-Retrieval ist eine Hybrid-Suche. In Stichworten:
   Kandidatenmenge nur verkleinern, nie vergrössern.
 
 Die vollständige Pipeline samt Parametern, Trace-Feldern und Fehlerbildern steht
-in [`services/retrieval/README.md`](https://github.com/bl0rb/Weave-Tools/blob/main/services/retrieval/README.md).
+in [`services/retrieval/README.md`](https://github.com/bl0rb/Weave/blob/main/services/retrieval/README.md).
 
 ### Der Response Guard: keine Belege, keine Antwort
 
@@ -105,7 +105,7 @@ Bei einem n8n-Bot gilt die Quellenpflicht in der Gegenrichtung. Was ein Flow als
 Quelle zurückmeldet, ist eine Behauptung. Weave prüft jede gemeldete Quelle gegen
 den signierten Umfang des Delegations-Tokens und verwirft, was nicht passt; die
 verworfenen Einträge stehen im Trace. Details in
-[`contracts/n8n-flow.md`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/n8n-flow.md).
+[`contracts/n8n-flow.md`](https://github.com/bl0rb/Weave/blob/main/contracts/n8n-flow.md).
 
 ### Der Collection-Filter in der Oberfläche kann nur einschränken
 
@@ -132,9 +132,9 @@ Compose-Betrieb ist das das Volume `runtime_bots`, das Docker beim ersten Mount
 aus den Beispiel-Bots des Images befüllt; Dateien dort werden pro
 Anfrage neu gelesen, ein Neustart ist nicht nötig. Feld-für-Feld-Beschreibung
 eines Bots — Modell, Prompt, Retrieval, erlaubte Teams, Guard — in
-[`services/runtime/README.md`](https://github.com/bl0rb/Weave-Tools/blob/main/services/runtime/README.md),
+[`services/runtime/README.md`](https://github.com/bl0rb/Weave/blob/main/services/runtime/README.md),
 Volume-Details in
-[`deploy/README.md`](https://github.com/bl0rb/Weave-Tools/blob/main/deploy/README.md).
+[`deploy/README.md`](https://github.com/bl0rb/Weave/blob/main/deploy/README.md).
 
 ### Zentral in Ingest gepflegte n8n-Bots
 
@@ -176,7 +176,7 @@ keine. Es heisst aber, dass Ingest für den Chat kritisch wird, sobald die zentr
 Konfiguration eingeschaltet ist. Sind beide Werte leer, läuft Runtime eigenständig
 weiter, nur mit den YAML-Bots. Die vollständige Begründung samt Symptomtabelle
 steht in
-[docs/betrieb.md, Abschnitt 9](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#9-n8n-und-mcp).
+[docs/betrieb.md, Abschnitt 9](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#9-n8n-und-mcp).
 
 ## Häufige Missverständnisse
 
@@ -198,5 +198,5 @@ steht in
 - [[Wissensbereiche-und-Freigaben]] — wie Inhalte überhaupt durchsuchbar werden
 - [[Rechte-und-Sichtbarkeit]] — woher die Schnittmenge kommt, die jeden Turn begrenzt
 - [[Betrieb]] — Provider, Anmeldung, Selbsttest
-- [`contracts/internal-chat.md`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/internal-chat.md) — der Chat-Turn feldgenau, inklusive Trace und Guard-Gründen
-- [`contracts/n8n-flow.md`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/n8n-flow.md) — Delegations-Token, Signaturprüfung, Quellenprüfung in der Gegenrichtung
+- [`contracts/internal-chat.md`](https://github.com/bl0rb/Weave/blob/main/contracts/internal-chat.md) — der Chat-Turn feldgenau, inklusive Trace und Guard-Gründen
+- [`contracts/n8n-flow.md`](https://github.com/bl0rb/Weave/blob/main/contracts/n8n-flow.md) — Delegations-Token, Signaturprüfung, Quellenprüfung in der Gegenrichtung

@@ -2,8 +2,8 @@
 
 Diese Seite beschreibt den Weg von einem leeren Rechner bis zur ersten Frage,
 die der Chat mit Quellenangabe beantwortet. Sie ersetzt weder das
-[Betriebshandbuch](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md)
-noch die [Wissensportal-Dokumentation](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md)
+[Betriebshandbuch](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md)
+noch die [Wissensportal-Dokumentation](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md)
 — sie ordnet ein, in welcher Reihenfolge man beides liest und an welchen
 Stellen Leute typischerweise hängenbleiben. Alle Werte, Variablennamen und
 Fehlerbilder stehen im Betriebshandbuch und werden hier nicht wiederholt.
@@ -14,13 +14,13 @@ Fehlerbilder stehen im Betriebshandbuch und werden hier nicht wiederholt.
 
 Ein hochgeladenes und fertig verarbeitetes Dokument ist kein durchsuchbares
 Dokument. Weave-Knowledge indiziert regulär ausschließlich das Ereignis
-[`document.released`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/events/document.released.md);
+[`document.released`](https://github.com/bl0rb/Weave/blob/main/contracts/events/document.released.md);
 das Ereignis
-[`document.processed`](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/events/document.processed.md)
+[`document.processed`](https://github.com/bl0rb/Weave/blob/main/contracts/events/document.processed.md)
 wird nur mit `awaiting_release` quittiert. Wer einen Ordner hochlädt, das
 Portal zuklappt und danach im Chat sucht, findet nichts — und zwar ohne
 Fehlermeldung, weil technisch nichts kaputt ist. Auch die
-[Symptomtabelle des Betriebshandbuchs](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest)
+[Symptomtabelle des Betriebshandbuchs](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest)
 nennt zu „Dokumente erscheinen nicht im Index“ zuerst die fehlende Freigabe und
 erst danach ein abweichendes Webhook-Secret.
 
@@ -34,11 +34,11 @@ Snapshot ist: [[Wissensbereiche-und-Freigaben]].
   Passwort-Manager, einen CI-Secret-Store, wie ist gleichgültig. Fehlt eines,
   nennt `render` alle fehlenden Variablen auf einmal und bricht ab, statt eine
   halbe Datei zu schreiben. Welche das sind, steht in
-  [betrieb.md, Abschnitt 11](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml).
+  [betrieb.md, Abschnitt 11](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml).
 - Ausgehende Verbindungen für die Image-Pulls und, falls Sie den OCR-Worker
   starten, für die PaddleOCR-Gewichte. Fehlt dieser Ausgang, fällt die
   Verarbeitung still auf reine Textextraktion zurück
-  ([README, Outbound connections](https://github.com/bl0rb/Weave-Tools/blob/main/README.md#outbound-connections)).
+  ([README, Outbound connections](https://github.com/bl0rb/Weave/blob/main/README.md#outbound-connections)).
 
 Ein LLM-Zugang wird für den ersten Durchlauf **nicht** gebraucht. Der Stack
 startet mit Attrappen-Providern und erreicht keinen externen Dienst; siehe
@@ -46,7 +46,7 @@ Schritt 7.
 
 ## 1. Konfiguration erzeugen
 
-[`weave.yaml`](https://github.com/bl0rb/Weave-Tools/blob/main/weave.yaml) im
+[`weave.yaml`](https://github.com/bl0rb/Weave/blob/main/weave.yaml) im
 Wurzelverzeichnis ist die einzige Konfigurationsquelle. Sie
 enthält keine Geheimnisse im Klartext, sondern nur die Namen der
 Umgebungsvariablen, aus denen die Werte gelesen werden. Die Datei
@@ -63,9 +63,9 @@ laufen, fehlende Pflichtwerte, unpassende Embedding-Dimensionen. Führen Sie
 ihn nach jeder Änderung an einem Geheimnis oder einer Adresse erneut aus.
 
 Hinweis zur Lesereihenfolge:
-[Abschnitt 2](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#2-lokal-starten)
+[Abschnitt 2](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#2-lokal-starten)
 des Betriebshandbuchs zeigt noch den älteren Weg über `cp .env.example .env`.
-[Abschnitt 11](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml)
+[Abschnitt 11](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml)
 derselben Datei hält fest, dass Handarbeit an der `.env` vollständig entfällt —
 dieser Weg ist der aktuelle.
 
@@ -112,7 +112,7 @@ Fehlermeldung.
 Konto an. Der erste Nutzer wird automatisch Administrator. Weitere Nutzer,
 Teams und OIDC-Verbindungen verwaltet dieser Administrator anschließend unter
 `/admin`; Weave-Ingest ist der Identitätsanbieter der Plattform
-([ADR-0006](https://github.com/bl0rb/Weave-Tools/blob/main/docs/adr/0006-foederierte-anmeldung.md)).
+([ADR-0006](https://github.com/bl0rb/Weave/blob/main/docs/adr/0006-foederierte-anmeldung.md)).
 Wer sich hier anmelden kann, kann auch chatten — eine zweite Benutzerverwaltung
 im Gateway gibt es nicht. Wie Teams, Wissensbereiche und Sichtbarkeit
 zusammenhängen, steht in [[Rechte-und-Sichtbarkeit]].
@@ -133,8 +133,8 @@ API-Tokens**, setzen Sie ihn als `WEAVE_KNOWLEDGE_INGEST_API_TOKEN`, rendern
 Sie neu und erstellen Sie die beiden Knowledge-Container neu — mit
 `up -d --no-deps weave-knowledge weave-knowledge-worker`; den vollständigen
 Befehl nennt die
-[Wissensportal-Dokumentation, Abschnitt Betriebskonfiguration](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md#betriebskonfiguration).
-[Abschnitt 3](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#3-erstinbetriebnahme)
+[Wissensportal-Dokumentation, Abschnitt Betriebskonfiguration](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md#betriebskonfiguration).
+[Abschnitt 3](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#3-erstinbetriebnahme)
 des Betriebshandbuchs nennt an dieser Stelle noch ein `restart`; Abschnitt 7.5
 derselben Datei hält fest, dass geänderte `.env`-Werte erst durch `up -d` in
 den Container gelangen — deshalb der obige Aufruf. Im Container selbst heißt
@@ -152,7 +152,7 @@ Wissensportal geführt: Wissensbereich anlegen, dabei die berechtigten Teams
 wählen, dann Quellen hinzufügen — Dateien, einzelne `.eml`-E-Mails oder eine
 Confluence-Startseite — und ein Verarbeitungsprofil auswählen.
 
-![Quellen hinzufügen: Dateien hochladen, Confluence-Seite auswählen, Verarbeitungsprofil wählen](https://raw.githubusercontent.com/bl0rb/Weave-Tools/main/docs/screenshots/user-wiki/04-add-source.png)
+![Quellen hinzufügen: Dateien hochladen, Confluence-Seite auswählen, Verarbeitungsprofil wählen](https://raw.githubusercontent.com/bl0rb/Weave/main/docs/screenshots/user-wiki/04-add-source.png)
 
 Wenn die Verarbeitung durch ist, steht das Dokument unter **Prüfen und
 freigeben**. Lesen Sie den aufbereiteten Text; reicht die Qualität nicht,
@@ -161,7 +161,7 @@ Bestätigung speichert die Freigabe. Danach läuft die Anzeige selbsttätig durc
 **Freigegeben → Wird indiziert → Für KI verfügbar** und nennt am Ende Zeitpunkt
 und Anzahl der durchsuchbaren Textabschnitte.
 
-![Prüfansicht: aufbereiteter Text, Freigabe eines geprüften Standes und die Anzeige der KI-Verfügbarkeit](https://raw.githubusercontent.com/bl0rb/Weave-Tools/main/docs/screenshots/user-wiki/18-review-detail.png)
+![Prüfansicht: aufbereiteter Text, Freigabe eines geprüften Standes und die Anzeige der KI-Verfügbarkeit](https://raw.githubusercontent.com/bl0rb/Weave/main/docs/screenshots/user-wiki/18-review-detail.png)
 
 Warten Sie diesen letzten Zustand ab, bevor Sie in den Chat wechseln.
 „Verarbeitet“ heißt weder „freigegeben“ noch „indiziert“, und der
@@ -176,7 +176,7 @@ und er nutzt dieselbe Anmeldung. Wählen Sie einen Bot, stellen Sie die Frage,
 und schränken Sie das Gespräch bei Bedarf auf einzelne Ihrer Wissensbereiche
 ein.
 
-![Chat-Oberfläche mit Bot-Auswahl und laufendem Gespräch](https://raw.githubusercontent.com/bl0rb/Weave-Tools/main/docs/screenshots/user-wiki/31-chat.png)
+![Chat-Oberfläche mit Bot-Auswahl und laufendem Gespräch](https://raw.githubusercontent.com/bl0rb/Weave/main/docs/screenshots/user-wiki/31-chat.png)
 
 Zwei Erwartungen sind hier wichtig:
 
@@ -191,10 +191,10 @@ Zwei Erwartungen sind hier wichtig:
   oder Budget das Haus verlassen. Wie man auf echte Modelle umstellt — und
   warum eine Umstellung der Embeddings bei bereits gefüllter Datenbank eine
   Migration und ein Reindex nach sich zieht — steht in
-  [Abschnitt 7 des Betriebshandbuchs](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#7-echte-provider).
+  [Abschnitt 7 des Betriebshandbuchs](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#7-echte-provider).
 
 Bleibt eine Antwort aus, ist der
-[Selbsttest in Abschnitt 10](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest)
+[Selbsttest in Abschnitt 10](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest)
 der schnellste Weg: Er prüft der Reihe nach Erreichbarkeit,
 Bot-Liste, lesbare Collections und eine echte Antwort samt `trace`, und die
 zugehörige Symptomtabelle nennt zu jedem Fehlerbild die wahrscheinliche
@@ -203,11 +203,11 @@ Ursache. Die häufigsten Fälle sind auch in [[Haeufige-Fragen]] eingeordnet.
 ## Bildstrecke zum Ablauf
 
 Unter
-[docs/screenshots/user-wiki/](https://github.com/bl0rb/Weave-Tools/tree/main/docs/screenshots/user-wiki)
+[docs/screenshots/user-wiki/](https://github.com/bl0rb/Weave/tree/main/docs/screenshots/user-wiki)
 liegen 31 Screenshots der aktuellen Oberfläche, geordnet nach Anmeldung und
 Wissensablauf, persönlichen Einstellungen und Chat, Verbindungen und
 Fachwerkzeugen sowie Administration. Die
-[Galerie](https://github.com/bl0rb/Weave-Tools/blob/main/docs/screenshots/user-wiki/index.html)
+[Galerie](https://github.com/bl0rb/Weave/blob/main/docs/screenshots/user-wiki/index.html)
 zeigt sie zusammen mit einer Beispielanimation, die den fachlichen Teil dieser
 Seite in fünf Schritten durchläuft: anmelden, Quelle zu einem Wissensbereich
 hinzufügen, Verarbeitung verfolgen, prüfen und freigeben, im Chat fragen.
@@ -218,7 +218,7 @@ ist als Attrappe gekennzeichnet, und die Zeitverhältnisse entsprechen weder
 echter OCR- noch Indexierungs- oder Modelllaufzeit. Die Einzelbilder dagegen
 sind echte Browser-Renderings der laufenden Anwendung mit ersetzten Daten.
 Herkunft und Aufnahmeverfahren stehen im
-[README der Bildstrecke](https://github.com/bl0rb/Weave-Tools/blob/main/docs/screenshots/user-wiki/README.md).
+[README der Bildstrecke](https://github.com/bl0rb/Weave/blob/main/docs/screenshots/user-wiki/README.md).
 
 ## Bevor daraus mehr als eine Testinstallation wird
 
@@ -235,9 +235,9 @@ ausgelieferten Konfiguration bewusst offen gelassen:
 
 Welche Ports das im Einzelnen sind, welcher Dienst welchen Token verlangt und
 wie die Umstellung auf echte Modelle abläuft: [[Betrieb]] ordnet es ein,
-[„Network design“ in der README](https://github.com/bl0rb/Weave-Tools/blob/main/README.md#network-design)
+[„Network design“ in der README](https://github.com/bl0rb/Weave/blob/main/README.md#network-design)
 und die Abschnitte 6 bis 10 des
-[Betriebshandbuchs](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md)
+[Betriebshandbuchs](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md)
 sind die maßgeblichen Fassungen.
 
 ## Weiterlesen

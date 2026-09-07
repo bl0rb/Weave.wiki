@@ -5,9 +5,9 @@ verstanden hat, versteht auch, warum ein hochgeladenes Dokument nicht sofort im
 Chat auftaucht — und warum das so gewollt ist.
 
 Diese Seite ordnet ein. Die maßgeblichen Beschreibungen stehen im Repository:
-[docs/wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md)
+[docs/wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md)
 für den Ablauf im Portal, die Verträge unter
-[contracts/](https://github.com/bl0rb/Weave-Tools/tree/main/contracts) für das,
+[contracts/](https://github.com/bl0rb/Weave/tree/main/contracts) für das,
 was zwischen den Diensten tatsächlich zugesichert ist.
 
 ## Was ein Wissensbereich ist
@@ -29,7 +29,7 @@ folgen daraus und erklären das meiste:
   Index. Sie liegt in einer Registry, die Weave-Knowledge von Weave-Ingest
   spiegelt. Deshalb kostet ein Rechteentzug kein Neuindizieren und wirkt sofort.
   Details dazu in [[Rechte-und-Sichtbarkeit]] sowie im Vertrag
-  [collection.updated](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/events/collection.updated.md).
+  [collection.updated](https://github.com/bl0rb/Weave/blob/main/contracts/events/collection.updated.md).
 
 Beim Anlegen sind die Mitglieder des eigenen Teams als Berechtigte vorausgewählt.
 Zugriff für alle Teams ist möglich, verlangt aber eine ausdrückliche Bestätigung
@@ -90,7 +90,7 @@ Mit der Bestätigung passiert Folgendes:
    wird konservativ abgewiesen.
 
 Die vollständigen Feld- und Fehlerdefinitionen stehen im Vertrag
-[document.released](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/events/document.released.md).
+[document.released](https://github.com/bl0rb/Weave/blob/main/contracts/events/document.released.md).
 
 Aus der Unveränderlichkeit folgt der Rest des Verhaltens, das im Alltag
 gelegentlich überrascht:
@@ -124,7 +124,7 @@ konkreten Stand angesehen und bestätigt hat — nicht daran, dass eine Pipeline
 fertig geworden ist.
 
 Der Vertrag zu
-[document.processed](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/events/document.processed.md)
+[document.processed](https://github.com/bl0rb/Weave/blob/main/contracts/events/document.processed.md)
 beschreibt Auslösebedingungen, Payload, Signaturverfahren und Idempotenz im Detail.
 
 ## Was die Statusanzeigen bedeuten
@@ -164,7 +164,7 @@ Die Anzeige aktualisiert sich bei ausstehender Indexierung alle fünf Sekunden, 
 stabilen Zuständen alle 30 Sekunden; Hintergrund-Tabs pausieren und prüfen beim
 Öffnen erneut. Die einzelnen Zustände, die Weave-Knowledge zurückmeldet, und ihre
 Abbildung im Portal stehen vollständig im Vertrag
-[indexing-status.md](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/indexing-status.md).
+[indexing-status.md](https://github.com/bl0rb/Weave/blob/main/contracts/indexing-status.md).
 
 ## Grenzen dieser Ausbaustufe
 
@@ -180,9 +180,9 @@ und freigegeben werden.
 - [[Erste-Schritte]] — der Ablauf von der Anmeldung bis zur ersten Freigabe
 - [[Rechte-und-Sichtbarkeit]] — wer welchen Wissensbereich sieht, und warum ein
   Entzug sofort wirkt
-- [docs/wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md)
+- [docs/wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md)
   — maßgeblicher Ablauf, Profilauswahl, Administration, Betriebskonfiguration
-- [docs/betrieb.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md)
+- [docs/betrieb.md](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md)
   — Abschnitt 3 erklärt, warum die erste Freigabe zur Erstinbetriebnahme gehört
-- [docs/glossar.html](https://github.com/bl0rb/Weave-Tools/blob/main/docs/glossar.html)
+- [docs/glossar.html](https://github.com/bl0rb/Weave/blob/main/docs/glossar.html)
   — die Begriffe einzeln, jeweils allgemein und in ihrer Weave-Rolle

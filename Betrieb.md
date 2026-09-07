@@ -1,7 +1,7 @@
 # Betrieb
 
 Diese Seite ordnet ein und verweist. Die maßgebliche Fassung ist
-[docs/betrieb.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md)
+[docs/betrieb.md](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md)
 im Repository — dort stehen die Variablentabellen, die Kommandos und die
 stillen Fehlkonfigurationen. Was hier steht, ist die Reihenfolge, in der man
 das liest, und die zwei Dinge, die man vorher wissen muss.
@@ -31,17 +31,17 @@ Insgesamt vierzehn Container, alle in einem flachen Bridge-Netz. Getrennt
 werden die Dienste nicht durch das Netz, sondern durch den Bearer-Token, den
 jeder von ihnen verlangt; ein nicht gesetzter Token führt zu `503`, nicht zu
 einer offenen Tür. Die Details dazu stehen im Abschnitt
-[Network design](https://github.com/bl0rb/Weave-Tools#network-design) der
+[Network design](https://github.com/bl0rb/Weave#network-design) der
 Wurzel-README.
 
 ## Die Konfiguration entsteht aus weave.yaml
 
 `deploy/.env` wird **nicht von Hand bearbeitet**. Die Datei wird von
 `scripts/weave_config.py` aus
-[weave.yaml](https://github.com/bl0rb/Weave-Tools/blob/main/weave.yaml) erzeugt
+[weave.yaml](https://github.com/bl0rb/Weave/blob/main/weave.yaml) erzeugt
 — `render` schreibt sie, `check` prüft eine bestehende. Beide Befehle stehen
 mit ihren Optionen in
-[Abschnitt 11 von betrieb.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml).
+[Abschnitt 11 von betrieb.md](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#11-deklarative-konfiguration-weaveyaml).
 
 Der Grund ist nicht Bequemlichkeit. Mehrere Werte müssen über Dienstgrenzen
 hinweg zeichengleich sein, teils unter unterschiedlichen Variablennamen. Wer
@@ -59,13 +59,13 @@ CI-Secret-Store — ist offen.
 
 Nach jeder Änderung an einem Geheimnis oder einem Endpunkt: `check` laufen
 lassen. Die dahinterliegende Secrets-Strategie beschreibt
-[ADR-0003](https://github.com/bl0rb/Weave-Tools/blob/main/docs/adr/0003-secrets-strategie.md).
+[ADR-0003](https://github.com/bl0rb/Weave/blob/main/docs/adr/0003-secrets-strategie.md).
 
 ## Zwei Dinge vor dem ersten produktiven Einsatz
 
 Beide betreffen die ausgelieferte Konfiguration, nicht einen Fehler. Beide sind
 im Abschnitt
-[Network design](https://github.com/bl0rb/Weave-Tools#network-design)
+[Network design](https://github.com/bl0rb/Weave#network-design)
 der Wurzel-README belegt.
 
 ### Alle veröffentlichten Host-Ports binden an 0.0.0.0
@@ -93,7 +93,7 @@ direkt auf.
 Das Verzeichnis `deploy/` enthält keinen Reverse Proxy, kein Ingress und keine
 Zertifikatsbehandlung. Jeder veröffentlichte Port und jeder interne Sprung ist
 einfaches HTTP. TLS vor dem Stack zu terminieren, ist Aufgabe des Betreibers;
-[deploy/README.md](https://github.com/bl0rb/Weave-Tools/blob/main/deploy/README.md)
+[deploy/README.md](https://github.com/bl0rb/Weave/blob/main/deploy/README.md)
 führt das unter „Production Notes“ als einen der Schritte auf.
 
 Praktisch heißt das: so wie ausgeliefert setzt der Stack einen abgeschotteten
@@ -104,17 +104,17 @@ Host voraus. Für einen direkt erreichbaren Host fehlen ihm die Bindung an
 
 | Frage | Wo sie beantwortet wird |
 |---|---|
-| Welche Werte sind Pflicht, welche geteilt? | betrieb.md, Abschnitte [4](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#4-pflichtwerte) und [5](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#5-geteilte-werte) |
-| Warum funktioniert etwas, ohne dass ein Fehler erscheint? | betrieb.md, [Abschnitt 6 „Stille Fallen“](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#6-stille-fallen) |
-| In welcher Reihenfolge nehme ich den Stack in Betrieb? | betrieb.md, [Abschnitt 3](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#3-erstinbetriebnahme) — zwei Tokens entstehen erst, wenn der Stack schon läuft |
-| Wie komme ich von den Attrappen zu echten Modellen? | betrieb.md, [Abschnitt 7](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#7-echte-provider), inklusive Umstellung bei bereits befüllter Datenbank |
-| Wie richte ich die Anmeldung ein? | betrieb.md, [Abschnitt 8](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#8-anmeldung-einrichten); Hintergrund in [ADR-0006](https://github.com/bl0rb/Weave-Tools/blob/main/docs/adr/0006-foederierte-anmeldung.md) |
-| Wie hängen n8n und MCP an den Rechten des Fragenden? | betrieb.md, [Abschnitt 9](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#9-n8n-und-mcp) und [contracts/n8n-flow.md](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/n8n-flow.md) |
-| Läuft die Kette wirklich durch? | betrieb.md, [Abschnitt 10 „Selbsttest“](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest) |
-| Welche Verbindungen muss die Firewall zulassen? | Zuerst [Network design](https://github.com/bl0rb/Weave-Tools#network-design) in der Wurzel-README — das ist das plattformweite Bild. [docs/firewall-requirements.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/firewall-requirements.md) hat die feinere Verbindungsmatrix, **aber** einen engeren Geltungsbereich: sie stammt aus der Zeit vor dem Monorepo und beschreibt nur den Ingest-Dienst mit seinen eigenen Compose-Dateien, nicht den Plattform-Stack unter `deploy/` |
-| Warum ist die Architektur so? | [docs/adr/](https://github.com/bl0rb/Weave-Tools/tree/main/docs/adr) — Queue-Topologie (0001), Auth (0002), Secrets (0003), Datenhaltung (0004), das geteilte Read-Model von Retrieval (0005), Ingest als Identitätsanbieter (0006), zentrale Chat- und Bot-Konfiguration (0007) |
-| Was gilt als Sicherheitslücke, und wie melde ich sie? | [SECURITY.md](https://github.com/bl0rb/Weave-Tools/blob/main/SECURITY.md) — dort auch das kurz gefasste Sicherheitsmodell und der Geltungsbereich |
-| Welches Schema darf sich nicht ändern? | [contracts/](https://github.com/bl0rb/Weave-Tools/tree/main/contracts), insbesondere [chunk-store.md](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/chunk-store.md) — weil Retrieval direkt auf Knowledges Tabellen liest, ist das Schema ein Vertrag zwischen zwei Diensten |
+| Welche Werte sind Pflicht, welche geteilt? | betrieb.md, Abschnitte [4](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#4-pflichtwerte) und [5](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#5-geteilte-werte) |
+| Warum funktioniert etwas, ohne dass ein Fehler erscheint? | betrieb.md, [Abschnitt 6 „Stille Fallen“](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#6-stille-fallen) |
+| In welcher Reihenfolge nehme ich den Stack in Betrieb? | betrieb.md, [Abschnitt 3](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#3-erstinbetriebnahme) — zwei Tokens entstehen erst, wenn der Stack schon läuft |
+| Wie komme ich von den Attrappen zu echten Modellen? | betrieb.md, [Abschnitt 7](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#7-echte-provider), inklusive Umstellung bei bereits befüllter Datenbank |
+| Wie richte ich die Anmeldung ein? | betrieb.md, [Abschnitt 8](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#8-anmeldung-einrichten); Hintergrund in [ADR-0006](https://github.com/bl0rb/Weave/blob/main/docs/adr/0006-foederierte-anmeldung.md) |
+| Wie hängen n8n und MCP an den Rechten des Fragenden? | betrieb.md, [Abschnitt 9](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#9-n8n-und-mcp) und [contracts/n8n-flow.md](https://github.com/bl0rb/Weave/blob/main/contracts/n8n-flow.md) |
+| Läuft die Kette wirklich durch? | betrieb.md, [Abschnitt 10 „Selbsttest“](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest) |
+| Welche Verbindungen muss die Firewall zulassen? | Zuerst [Network design](https://github.com/bl0rb/Weave#network-design) in der Wurzel-README — das ist das plattformweite Bild. [docs/firewall-requirements.md](https://github.com/bl0rb/Weave/blob/main/docs/firewall-requirements.md) hat die feinere Verbindungsmatrix, **aber** einen engeren Geltungsbereich: sie stammt aus der Zeit vor dem Monorepo und beschreibt nur den Ingest-Dienst mit seinen eigenen Compose-Dateien, nicht den Plattform-Stack unter `deploy/` |
+| Warum ist die Architektur so? | [docs/adr/](https://github.com/bl0rb/Weave/tree/main/docs/adr) — Queue-Topologie (0001), Auth (0002), Secrets (0003), Datenhaltung (0004), das geteilte Read-Model von Retrieval (0005), Ingest als Identitätsanbieter (0006), zentrale Chat- und Bot-Konfiguration (0007) |
+| Was gilt als Sicherheitslücke, und wie melde ich sie? | [SECURITY.md](https://github.com/bl0rb/Weave/blob/main/SECURITY.md) — dort auch das kurz gefasste Sicherheitsmodell und der Geltungsbereich |
+| Welches Schema darf sich nicht ändern? | [contracts/](https://github.com/bl0rb/Weave/tree/main/contracts), insbesondere [chunk-store.md](https://github.com/bl0rb/Weave/blob/main/contracts/chunk-store.md) — weil Retrieval direkt auf Knowledges Tabellen liest, ist das Schema ein Vertrag zwischen zwei Diensten |
 
 Für die inhaltliche Seite — was ein Wissensbereich ist, wer was sieht, warum
 ein verarbeitetes Dokument noch kein auffindbares ist — siehe

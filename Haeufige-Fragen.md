@@ -5,9 +5,9 @@ sortiert. Jede Antwort ist kurz und verweist auf die maßgebliche Stelle im
 Repository — die steht dort, nicht hier.
 
 Zwei Quellen beantworten fast alles Weitere:
-die [Symptomtabelle im Betriebshandbuch](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest)
+die [Symptomtabelle im Betriebshandbuch](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest)
 für Fehlerbilder aus Betreibersicht und
-[Stille Fallen](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#6-stille-fallen)
+[Stille Fallen](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#6-stille-fallen)
 für die Fehlkonfigurationen, bei denen nichts abstürzt und keine Fehlermeldung
 erscheint.
 
@@ -24,7 +24,7 @@ Weave-Knowledge indiziert.
 
 Weg dorthin: **Prüfen und freigeben** → Text lesen → „Geprüften Stand
 freigeben". Der vollständige Ablauf steht in
-[wissensportal.md, „Ablauf für Fachbereiche"](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md#ablauf-für-fachbereiche);
+[wissensportal.md, „Ablauf für Fachbereiche"](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md#ablauf-für-fachbereiche);
 das Konzept dahinter in [[Wissensbereiche-und-Freigaben]].
 
 ### Das Dokument steht auf „Freigegeben", aber nicht auf „Für KI verfügbar"
@@ -41,7 +41,7 @@ beim Öffnen erneut. Die Seite muss also nicht offen bleiben.
 Nicht verwechseln mit dem Zustellstatus (`pending`, `sent`, `failed`): der
 beschreibt ausschließlich die Zustellung des Webhooks, nie den Abschluss der
 Indexierung. Siehe
-[wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md#wann-ist-der-inhalt-in-der-ki-suche-verfügbar).
+[wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md#wann-ist-der-inhalt-in-der-ki-suche-verfügbar).
 
 ### Im Portal steht „Indexstatus nicht verfügbar"
 
@@ -52,7 +52,7 @@ Bestätigung bleibt in dem Fall nicht stehen.
 
 Für Fachanwender heißt das: später erneut nachsehen. Für Betreiber ist es ein
 Hinweis auf die Verbindung Ingest → Knowledge — die Zustände im Einzelnen
-stehen im [Vertrag zum Indexierungsstatus](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/indexing-status.md).
+stehen im [Vertrag zum Indexierungsstatus](https://github.com/bl0rb/Weave/blob/main/contracts/indexing-status.md).
 
 ### Warum antwortet der Bot, er habe nichts gefunden, obwohl das Dokument da ist?
 
@@ -69,7 +69,7 @@ sie:
 
 Ist die Freigabe erfolgt und trotzdem kein Treffer da, siehe die zwei Fragen
 oben. Die genauen Definitionen stehen im
-[Chat-Vertrag](https://github.com/bl0rb/Weave-Tools/blob/main/contracts/internal-chat.md),
+[Chat-Vertrag](https://github.com/bl0rb/Weave/blob/main/contracts/internal-chat.md),
 Abschnitt zu `GuardTrace`; die Einordnung in [[Chat-und-Bots]].
 
 ### Warum sehe ich einen Wissensbereich nicht?
@@ -87,7 +87,7 @@ verwechselt:
 Berechtigte Teams pflegt der Eigentümer beim Anlegen, ein Administrator
 nachträglich unter **Administration → Wissensbereiche**. Ohne Teamzuordnung
 hilft nur die Administration. Details in [[Rechte-und-Sichtbarkeit]] und in
-[wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md#wissensbereiche-administrieren).
+[wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md#wissensbereiche-administrieren).
 
 ### Ich habe Wissensbereiche in der Seitenleiste ausgewählt und bekomme nichts mehr
 
@@ -106,7 +106,7 @@ Dokumentversion nötig.
 
 Vor der Freigabe steht dagegen **Mit anderem Profil neu verarbeiten** offen —
 auch dann, wenn die Qualitätsprüfung blockiert. Siehe
-[wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md#ein-dokument-mit-anderem-profil-neu-verarbeiten).
+[wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md#ein-dokument-mit-anderem-profil-neu-verarbeiten).
 
 ### Wie nehme ich ein freigegebenes Dokument wieder aus der KI heraus?
 
@@ -114,7 +114,7 @@ In dieser Version gar nicht. Freigegebene Aufträge lassen sich nicht löschen
 (HTTP 409), und der Entzug bereits publizierter Inhalte ist noch nicht
 implementiert — zuerst wird eine nachvollziehbare Rücknahme mit Entfernung aus
 dem Index gebraucht. Das ist in
-[wissensportal.md](https://github.com/bl0rb/Weave-Tools/blob/main/docs/wissensportal.md)
+[wissensportal.md](https://github.com/bl0rb/Weave/blob/main/docs/wissensportal.md)
 als offener Punkt ausgewiesen.
 
 ### Der erkannte Text ist unbrauchbar — muss ich neu hochladen?
@@ -148,7 +148,7 @@ versuchen. Bleibt es dabei, ist es ein Betriebsproblem — dann gilt die Frage
 
 Ebenso übersetzt: eine abgelaufene Anmeldung, ein abgelehntes Token und ein
 Ratelimit. Die vollständige Zuordnung von Statuscode zu Satz steht in
-[services/chat/src/lib/errors.ts](https://github.com/bl0rb/Weave-Tools/blob/main/services/chat/src/lib/errors.ts).
+[services/chat/src/lib/errors.ts](https://github.com/bl0rb/Weave/blob/main/services/chat/src/lib/errors.ts).
 
 ### Die Anmeldung im Chat schlägt fehl
 
@@ -185,13 +185,13 @@ gewählter oder gelöschter Token führt zu HTTP 401.
 
 Der Token wird unter **Konto → API-Tokens** erzeugt und vom Betreiber
 eingetragen; die Reihenfolge steht in
-[betrieb.md, Erstinbetriebnahme](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#3-erstinbetriebnahme).
+[betrieb.md, Erstinbetriebnahme](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#3-erstinbetriebnahme).
 
 ### Ein zentral gepflegter n8n-Bot taucht in der Bot-Liste nicht auf
 
 Entweder ist er deaktiviert, oder seine Webhook-Adresse liegt außerhalb der
 erlaubten Basisadressen. Beides ist eine Einstellung, kein Fehler. Belegt in der
-[Symptomtabelle](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest).
+[Symptomtabelle](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest).
 
 ### Ich habe das Chat-Modell umgestellt — muss der Stack neu starten?
 
@@ -199,7 +199,7 @@ Nein. Aktivierte Änderungen unter **Administration → Chat & LLM** gelten ab d
 nächsten direkten Chat-Turn für alle Runtime-Replikate. Wichtig ist die
 Ausnahme: n8n-Bots verwenden weiterhin das Modell, das im jeweiligen n8n-Flow
 konfiguriert ist — die zentrale Einstellung erreicht sie nicht. Begründung in
-[ADR-0007](https://github.com/bl0rb/Weave-Tools/blob/main/docs/adr/0007-zentrale-chat-provider-konfiguration.md).
+[ADR-0007](https://github.com/bl0rb/Weave/blob/main/docs/adr/0007-zentrale-chat-provider-konfiguration.md).
 
 ### Muss ich für die Indexierung eine Webhook-Verbindung anlegen?
 
@@ -220,7 +220,7 @@ Profil neu verarbeiten**.
 
 Gemeint ist, wer das Deployment und `deploy/.env` verantwortet. Die vollständige
 Symptomtabelle steht in
-[betrieb.md, Abschnitt 10](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest);
+[betrieb.md, Abschnitt 10](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest);
 hier stehen nur die Fälle, bei denen die Einordnung wichtiger ist als der
 Tabelleneintrag.
 
@@ -238,7 +238,7 @@ Chat-Konfigurationsquelle, bei der `/v1/bots` scheitert und die Runtime sich
 YAML-Bots; das ist Absicht.
 
 Geteilte Werte ohne Klartext vergleichen: die Fingerabdruck-Schleife in
-[betrieb.md, Geteilte Werte](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#5-geteilte-werte).
+[betrieb.md, Geteilte Werte](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#5-geteilte-werte).
 
 ### Antworten beginnen mit `[fake-llm]`
 
@@ -247,7 +247,7 @@ Attrappe — der Stack läuft damit vollständig, nur antwortet jeder Bot mit
 Platzhaltertext. Dasselbe Muster gilt für Embeddings: bleibt
 `EMBEDDING_PROVIDER` auf `fake`, indiziert der Dienst klaglos weiter, aber mit
 bedeutungslosen Vektoren. Umstellung auf echte Provider:
-[betrieb.md, Abschnitt 7](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#7-echte-provider).
+[betrieb.md, Abschnitt 7](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#7-echte-provider).
 
 ### Der Bot findet nie etwas, obwohl Dokumente indexiert sind
 
@@ -293,7 +293,7 @@ nicht als Fehler, sondern nur als leise schlechtere Reihenfolge.
 Konsequenz für die Überwachung: `warm` aus `/health` aktiv beobachten, nicht
 nur den HTTP-Status — der ist by design immer 200, auch während des Ladens.
 Begründung und Details in
-[services/reranker/README.md](https://github.com/bl0rb/Weave-Tools/blob/main/services/reranker/README.md).
+[services/reranker/README.md](https://github.com/bl0rb/Weave/blob/main/services/reranker/README.md).
 
 ### Womit fange ich an, wenn ich nicht weiß, wo es klemmt?
 
@@ -302,7 +302,7 @@ In dieser Reihenfolge:
 1. `python scripts/weave_config.py check` — findet fehlende Pflichtwerte,
    auseinanderlaufende geteilte Werte und ein paar konkrete Widersprüche, ohne
    Geheimnisse im Klartext auszugeben.
-2. Der [Selbsttest](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#10-selbsttest)
+2. Der [Selbsttest](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest)
    — vier Schritte von der Erreichbarkeit aller Dienste bis zu einer echten
    Antwort samt Trace.
 3. Der `trace` aus dem letzten Aufruf. Er sagt, an welcher Station es
@@ -316,14 +316,14 @@ Die Betriebsseite dieses Wikis ordnet die drei Schritte ein: [[Betrieb]].
 ## Wenn nichts davon passt
 
 - Fehlkonfigurationen, die keine Fehlermeldung erzeugen:
-  [Stille Fallen](https://github.com/bl0rb/Weave-Tools/blob/main/docs/betrieb.md#6-stille-fallen)
+  [Stille Fallen](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#6-stille-fallen)
 - Wer was lesen darf und warum:
-  [services/retrieval/README.md](https://github.com/bl0rb/Weave-Tools/blob/main/services/retrieval/README.md)
-  und [services/tools/README.md](https://github.com/bl0rb/Weave-Tools/blob/main/services/tools/README.md)
+  [services/retrieval/README.md](https://github.com/bl0rb/Weave/blob/main/services/retrieval/README.md)
+  und [services/tools/README.md](https://github.com/bl0rb/Weave/blob/main/services/tools/README.md)
 - Leeres Ingest-Dashboard unter Windows und Worker-Warnungen bei
   eingeschränktem Egress:
-  [services/ingest/README.md, Troubleshooting](https://github.com/bl0rb/Weave-Tools/blob/main/services/ingest/README.md#troubleshooting)
+  [services/ingest/README.md, Troubleshooting](https://github.com/bl0rb/Weave/blob/main/services/ingest/README.md#troubleshooting)
 - Unbekannte Begriffe:
-  [docs/glossar.html](https://github.com/bl0rb/Weave-Tools/blob/main/docs/glossar.html)
+  [docs/glossar.html](https://github.com/bl0rb/Weave/blob/main/docs/glossar.html)
 - Sicherheitsrelevante Funde:
-  [SECURITY.md](https://github.com/bl0rb/Weave-Tools/blob/main/SECURITY.md)
+  [SECURITY.md](https://github.com/bl0rb/Weave/blob/main/SECURITY.md)
