@@ -201,6 +201,31 @@ Ausnahme: n8n-Bots verwenden weiterhin das Modell, das im jeweiligen n8n-Flow
 konfiguriert ist — die zentrale Einstellung erreicht sie nicht. Begründung in
 [ADR-0007](https://github.com/bl0rb/Weave/blob/main/docs/adr/0007-zentrale-chat-provider-konfiguration.md).
 
+### Kann ein Bot ein anderes Modell nutzen als die übrigen?
+
+Ja, seit v0.7.1. Unter **Administration → Chat & LLM → Weitere LLM-Endpunkte**
+einen Endpunkt anlegen und ihn im Bot-Formular als **LLM-Endpunkt** wählen.
+Sollen Nutzer selbst wechseln dürfen, die Endpunkte zusätzlich unter **Im Chat
+zur Auswahl anbieten** eintragen; im Chat erscheint dann eine Auswahl
+**Sprachmodell**. Einzelheiten: [[Chat-und-Bots]].
+
+### Ein neuer Bot findet alte Dokumente nicht, ein älterer Bot schon
+
+Die Dokumente stammen vermutlich aus der Zeit vor den Wissensbereichen und
+tragen keinen Bereich. Seit v0.7.1 schliessen **neue** Bots solche Dokumente
+standardmässig aus, bestehende Bots beziehen sie weiter ein. Abhilfe: einmal
+`reconcile-collections` laufen lassen, das ordnet sie ihrem Bereich zu
+([[Wissensbereiche-und-Freigaben]]). Wer sie ohne Bereich braucht, schaltet im
+Bot „Dokumente ohne Wissensbereich einbeziehen“ ein.
+
+### Gelöschte Dokumente tauchen noch in Antworten auf
+
+Dann liegen sie noch im Wissensindex, meist aus der Zeit, bevor Ingest jeden
+gelöschten Auftrag selbst zurückgezogen hat, oder von einem gelöschten
+Wissensbereich. Seit v0.7.1 findet und entfernt ein Admin-Job solche verwaisten
+Dokumente: erst Probelauf, dann Anwenden. Ablauf und Gründe in
+[betrieb.md, Abschnitt 3.3](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#33-verwaiste-dokumente-aus-dem-wissensindex-zur%C3%BCckziehen).
+
 ### Muss ich für die Indexierung eine Webhook-Verbindung anlegen?
 
 Nein. Die Freigabe wird über Ingests eigenen internen Veröffentlichungskanal

@@ -166,12 +166,26 @@ stabilen Zuständen alle 30 Sekunden; Hintergrund-Tabs pausieren und prüfen bei
 Abbildung im Portal stehen vollständig im Vertrag
 [indexing-status.md](https://github.com/bl0rb/Weave/blob/main/contracts/indexing-status.md).
 
+## Dokumente ohne Wissensbereich (Altbestand)
+
+Was Weave-Knowledge vor den Wissensbereichen oder über den alten
+`document.processed`-Weg indiziert hat, trägt keinen Bereich und hat damit keine
+Freigaben. Ein Bot findet solche Dokumente nur, wenn er sie ausdrücklich
+einbezieht („Dokumente ohne Wissensbereich einbeziehen“, in YAML
+`include_uncollected`), begrenzt auf das Hauptteam des Hochladenden. Seit v0.7.1
+ist das für **neue** Bots aus; bestehende Bots und YAML-Bots ohne eigene Angabe
+beziehen sie weiter ein, damit nach dem Update keine Antworten wegfallen.
+
+Der Betreiber kann den Altbestand einmal nachträglich zuordnen
+(`reconcile-collections`, siehe [[Betrieb]]). Danach gelten für diese Dokumente
+die Freigaben ihres Bereichs.
+
 ## Grenzen dieser Ausbaustufe
 
 Nicht implementiert sind bisher: vollständiges ACL-Mapping, der Entzug bereits
-publizierter Inhalte, das Umschalten zwischen publizierten Versionen und die
-nachträgliche Zuordnung alter Aufträge zu einem Wissensbereich. Bereits indexierte
-Altdaten bleiben unverändert. Individuelle Confluence-Seitenrechte werden nicht
+publizierter Inhalte und das Umschalten zwischen publizierten Versionen. Alte
+Aufträge ohne Bereich ordnet nur der einmalige Abgleich zu (siehe oben).
+Individuelle Confluence-Seitenrechte werden nicht
 automatisch übernommen, und neue Confluence-Dokumentversionen müssen erneut geprüft
 und freigegeben werden.
 

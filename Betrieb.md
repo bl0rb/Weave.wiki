@@ -137,6 +137,24 @@ die Entscheidungen dahinter und was bewusst auf später verschoben ist (S3,
 Datenbankoptimierung):
 [docs/plan-skalierung-datenbank.md](https://github.com/bl0rb/Weave/blob/main/docs/plan-skalierung-datenbank.md).
 
+## Nach dem Update auf v0.7.1
+
+Zwei einmalige Aufräumschritte, beide gefahrlos wiederholbar:
+
+- **Altbestand ohne Wissensbereich zuordnen.** Dokumente aus der Zeit vor den
+  Wissensbereichen tragen keinen Bereich und damit keine Freigaben; neue Bots
+  schliessen sie seit v0.7.1 aus. `python -m app.cli reconcile-collections`
+  in Weave-Knowledge (zuerst mit `--dry-run`) ordnet sie dem Bereich ihres
+  Auftrags zu
+  ([betrieb.md, Abschnitt 3.2](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#32-altbestand-ohne-wissensbereich)).
+- **Verwaiste Dokumente zurückziehen.** `POST /api/v1/admin/knowledge/orphans`
+  gleicht den Wissensindex mit Ingest ab und meldet Dokumente, deren Auftrag
+  oder Bereich nicht mehr existiert; erst Probelauf, dann Anwenden
+  ([betrieb.md, Abschnitt 3.3](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#33-verwaiste-dokumente-aus-dem-wissensindex-zur%C3%BCckziehen)).
+
+Die neue Migration `0045_llm_endpoints` läuft wie jede andere beim Update
+automatisch mit; dafür ist nichts zu tun.
+
 ## Welche Frage steht wo
 
 | Frage | Wo sie beantwortet wird |

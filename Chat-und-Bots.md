@@ -178,6 +178,26 @@ weiter, nur mit den YAML-Bots. Die vollständige Begründung samt Symptomtabelle
 steht in
 [docs/betrieb.md, Abschnitt 9](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#9-n8n-und-mcp).
 
+## Welches Sprachmodell antwortet (ab v0.7.1)
+
+Unter **Administration → Chat & LLM** gibt es neben dem zentralen Endpunkt
+weitere, benannte LLM-Endpunkte, zum Beispiel ein Modell mit nativen
+Tool-Aufrufen. Pro Bot gilt:
+
+- **LLM-Endpunkt** legt fest, womit der Bot antwortet. Leer heisst: der
+  zentrale Endpunkt.
+- **Im Chat zur Auswahl anbieten** lässt Nutzer pro Chat zwischen diesem und
+  weiteren Endpunkten wählen; im Chat erscheint dann neben dem Eingabefeld eine
+  Auswahl **Sprachmodell**. *Alle aktiven Endpunkte* bietet jeden aktivierten
+  an. Ohne Eintrag gibt es keine Auswahl.
+- Ein **Subagent** im Agentenmodus kann einen eigenen Endpunkt nutzen. Zur Wahl
+  stehen nur Endpunkte, die Tool-Aufrufe unterstützen.
+
+YAML-Bots tragen dieselben Angaben als `model.endpoint` und `model.endpoints`
+(`['*']` = alle aktiven). Runtime prüft jede Auswahl gegen die Liste des Bots;
+einen Endpunkt, den ein Bot noch verwendet, lässt Ingest nicht löschen.
+n8n-Bots bleiben bei dem Modell, das ihr Flow vorgibt.
+
 ## Häufige Missverständnisse
 
 - **"Der Bot findet unser Dokument nicht."** Meistens ist das keine Suchqualität,
