@@ -19,6 +19,8 @@ Sechs Anwendungsdienste, jeder ein eigener Prozess mit eigenem Image:
 - **Runtime** — Bots, LLM-Aufrufe, Delegation an n8n.
 - **Weave-API** — Gateway für Tokens, Sitzungen, Gespräche.
 - **Tools** — MCP-Dienst und REST-Spiegel für rechtegebundene Suche.
+  MCP-Clients wie VS Code können sich dort über das SSO der Organisation
+  anmelden (Entra ID oder Keycloak).
 
 Dazu zwei Weboberflächen (Wissensportal und Chat) und zwei **optionale**
 CPU-Modelldienste, Embeddings und Reranker. Ohne sie läuft der Stack mit
@@ -100,6 +102,41 @@ Praktisch heißt das: so wie ausgeliefert setzt der Stack einen abgeschotteten
 Host voraus. Für einen direkt erreichbaren Host fehlen ihm die Bindung an
 `127.0.0.1` und die TLS-Terminierung; beides muss der Betreiber ergänzen.
 
+## Mehrere Repliken im Cluster (ab v0.7.0)
+
+Seit v0.7.0 hält kein Dienst mehr Zustand, den nur er kennt. Ingest legt
+Originale, Ergebnisse und Bilder in seiner PostgreSQL-Datenbank ab statt auf
+einem gemeinsamen Dateivolume; Backend- und Worker-Pods teilen sich keine
+Dateien mehr, jeder hat nur ein flüchtiges Arbeitsverzeichnis. Damit lässt sich
+jeder Dienst im Helm-Chart auf mehrere Repliken stellen, per HPA oder — für den
+OCR-Pool, als Schalter — per KEDA nach Länge der Warteschlange.
+
+Drei Dinge, die man dazu wissen sollte:
+
+- **OCR hat einen eigenen Worker-Pool.** Lange OCR-Aufträge laufen auf der
+  Queue `weave.ingest.ocr`; Confluence-Import, Webhooks und Freigaben auf
+  `weave.ingest.default` in einem zweiten Pool. Ein Import wartet so nie
+  hinter einem Scan. Im Compose-Stack bedient der eine Worker weiter beide
+  Queues.
+- **Abgebrochene Aufträge kommen von selbst wieder.** Jeder laufende Auftrag
+  meldet sich alle 30 Sekunden in der Datenbank. Verschwindet ein Pod —
+  Absturz, Herunterskalieren, Knotenwechsel —, stellt Weave den Auftrag nach
+  etwa zwei Minuten neu ein. Geht derselbe Auftrag mehr als dreimal
+  hintereinander verloren, gilt er als fehlgeschlagen.
+- **Das Chart rechnet die Datenbankverbindungen nach.** Repliken mal
+  Verbindungen je Pod, summiert über alle Dienste, muss unter
+  `postgresql.maxConnections` (Standard 200) bleiben. Sonst bricht schon
+  `helm template` mit einer Aufstellung je Dienst ab, statt dass im Betrieb
+  später Verbindungen fehlen.
+
+Diese Chart-Version ist für **neue Installationen** gedacht: Dateien, die eine
+ältere Version auf ihrem Volume abgelegt hat, werden nicht übernommen.
+Einzelheiten und alle Stellschrauben:
+[betrieb.md, Abschnitt 13](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#13-skalierung-im-cluster-helm);
+die Entscheidungen dahinter und was bewusst auf später verschoben ist (S3,
+Datenbankoptimierung):
+[docs/plan-skalierung-datenbank.md](https://github.com/bl0rb/Weave/blob/main/docs/plan-skalierung-datenbank.md).
+
 ## Welche Frage steht wo
 
 | Frage | Wo sie beantwortet wird |
@@ -110,6 +147,9 @@ Host voraus. Für einen direkt erreichbaren Host fehlen ihm die Bindung an
 | Wie komme ich von den Attrappen zu echten Modellen? | betrieb.md, [Abschnitt 7](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#7-echte-provider), inklusive Umstellung bei bereits befüllter Datenbank |
 | Wie richte ich die Anmeldung ein? | betrieb.md, [Abschnitt 8](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#8-anmeldung-einrichten); Hintergrund in [ADR-0006](https://github.com/bl0rb/Weave/blob/main/docs/adr/0006-foederierte-anmeldung.md) |
 | Wie hängen n8n und MCP an den Rechten des Fragenden? | betrieb.md, [Abschnitt 9](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#9-n8n-und-mcp) und [contracts/n8n-flow.md](https://github.com/bl0rb/Weave/blob/main/contracts/n8n-flow.md) |
+| Wie melde ich VS Code per SSO am MCP-Dienst an? | [docs/integrations/vscode-mcp-sso.md](https://github.com/bl0rb/Weave/blob/main/docs/integrations/vscode-mcp-sso.md) — Entra ID und Keycloak, mit den Einstellungen beim Anbieter |
+| Wie sichere ich und stelle wieder her? | betrieb.md, [Abschnitt 12 „Desaster-Recovery“](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#12-desaster-recovery) — die Sicherung kommt als verschlüsseltes Archiv direkt in den Browser |
+| Wie betreibe ich mehrere Repliken im Cluster? | betrieb.md, [Abschnitt 13](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#13-skalierung-im-cluster-helm) |
 | Läuft die Kette wirklich durch? | betrieb.md, [Abschnitt 10 „Selbsttest“](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#10-selbsttest) |
 | Welche Verbindungen muss die Firewall zulassen? | Zuerst [Network design](https://github.com/bl0rb/Weave#network-design) in der Wurzel-README — das ist das plattformweite Bild. [docs/firewall-requirements.md](https://github.com/bl0rb/Weave/blob/main/docs/firewall-requirements.md) hat die feinere Verbindungsmatrix, **aber** einen engeren Geltungsbereich: sie stammt aus der Zeit vor dem Monorepo und beschreibt nur den Ingest-Dienst mit seinen eigenen Compose-Dateien, nicht den Plattform-Stack unter `deploy/` |
 | Warum ist die Architektur so? | [docs/adr/](https://github.com/bl0rb/Weave/tree/main/docs/adr) — Queue-Topologie (0001), Auth (0002), Secrets (0003), Datenhaltung (0004), das geteilte Read-Model von Retrieval (0005), Ingest als Identitätsanbieter (0006), zentrale Chat- und Bot-Konfiguration (0007) |

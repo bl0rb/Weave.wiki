@@ -295,6 +295,24 @@ nur den HTTP-Status — der ist by design immer 200, auch während des Ladens.
 Begründung und Details in
 [services/reranker/README.md](https://github.com/bl0rb/Weave/blob/main/services/reranker/README.md).
 
+### Ein Auftrag hing nach einem Pod-Neustart — muss ich ihn neu anstoßen?
+
+Nein. Jeder laufende Auftrag meldet sich regelmäßig in der Datenbank. Bleibt
+das Lebenszeichen aus, weil der Worker abgestürzt ist oder beim
+Herunterskalieren beendet wurde, stellt Weave den Auftrag nach etwa zwei
+Minuten von selbst neu ein. Erst wenn derselbe Auftrag mehr als dreimal
+hintereinander verloren geht, steht er auf „Fehlgeschlagen“ — dann lohnt der Blick in die Worker-Logs, denn dann liegt es
+meist am Dokument, nicht am Pod.
+
+### `helm upgrade` bricht mit einer Aufstellung der Datenbankverbindungen ab
+
+Das ist die Budgetprüfung des Charts, kein Fehler. Die geplanten Repliken
+würden zusammen mehr Verbindungen öffnen, als `postgresql.maxConnections`
+zulässt. Entweder Repliken bzw. `dbPool` einzelner Dienste senken, oder
+`maxConnections` erhöhen (am Datenbankserver etwa 5–10 MB RAM je Verbindung)
+bzw. einen Pooler davorsetzen:
+[betrieb.md, Abschnitt 13](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#13-skalierung-im-cluster-helm).
+
 ### Womit fange ich an, wenn ich nicht weiß, wo es klemmt?
 
 In dieser Reihenfolge:

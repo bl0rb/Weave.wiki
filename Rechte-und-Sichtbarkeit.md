@@ -214,11 +214,35 @@ steht auf [[Chat-und-Bots]].
 
 ---
 
+## MCP mit eigener Anmeldung (SSO)
+
+Seit v0.7.0 kann sich ein MCP-Client wie VS Code auch direkt mit dem Konto des
+Menschen anmelden, der davor sitzt — über denselben Unternehmens-Anbieter
+(Entra ID oder Keycloak), den das Portal nutzt. Der Client holt sich beim
+Anbieter ein Zugriffstoken; Weave-Ingest prüft dessen Signatur, Aussteller,
+Zielgruppe und Ablauf und ordnet es einem **vorhandenen, aktiven** Benutzer zu.
+
+Zwei Dinge macht Weave dabei ausdrücklich nicht:
+
+- **Kein Konto aus dem Token.** Gibt es den Benutzer in Weave nicht, bleibt der
+  Zugang zu. Angelegt wird niemand.
+- **Keine Teams aus dem Token.** Was der Client sehen darf, kommt aus den
+  Teams, die in Weave gepflegt sind — nicht aus Gruppen oder Rollen, die der
+  Anbieter in das Token schreibt.
+
+Für den Rechteumfang gilt damit dasselbe wie im Chat: genau die Wissensbereiche,
+die dieser Mensch lesen darf, bei jedem Aufruf frisch aufgelöst. Die
+Einrichtung beim Anbieter und in Weave beschreibt
+[docs/integrations/vscode-mcp-sso.md](https://github.com/bl0rb/Weave/blob/main/docs/integrations/vscode-mcp-sso.md).
+
+---
+
 ## Maßgebliche Quellen
 
 | Thema | Quelle |
 |---|---|
 | Anmeldung einrichten, beide Wege | [docs/betrieb.md, Abschnitt 8](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#8-anmeldung-einrichten) |
+| MCP-Anmeldung über SSO | [docs/integrations/vscode-mcp-sso.md](https://github.com/bl0rb/Weave/blob/main/docs/integrations/vscode-mcp-sso.md) |
 | n8n, MCP, Delegation | [docs/betrieb.md, Abschnitt 9](https://github.com/bl0rb/Weave/blob/main/docs/betrieb.md#9-n8n-und-mcp) |
 | Warum Ingest der Identitätsanbieter ist | [ADR-0006](https://github.com/bl0rb/Weave/blob/main/docs/adr/0006-foederierte-anmeldung.md) |
 | Warum Retrieval direkt und nur lesend auf die Daten geht | [ADR-0005](https://github.com/bl0rb/Weave/blob/main/docs/adr/0005-geteiltes-read-model.md) |
