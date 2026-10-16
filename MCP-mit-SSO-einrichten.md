@@ -1,5 +1,7 @@
 # MCP mit SSO einrichten (Entra ID)
 
+*English version: [[MCP-SSO-Setup]]*
+
 Diese Anleitung verbindet einen MCP-Client — Claude Code, VS Code oder ein
 Konfigurationsdialog wie Keyzapper — per Single Sign-on mit Weave. Danach
 sucht der Client mit dem Konto des angemeldeten Nutzers: Er sieht genau die
@@ -9,6 +11,17 @@ Die maßgebliche Fassung mit allen Hintergründen ist
 [docs/integrations/vscode-mcp-sso.md](https://github.com/bl0rb/Weave/blob/main/docs/integrations/vscode-mcp-sso.md).
 Diese Seite ist die Schritt-für-Schritt-Fassung für Entra ID. Für Keycloak
 gelten dieselben Schritte sinngemäß; die Unterschiede stehen in der Doku.
+
+## Gesamtbild
+
+![Weave mit Coding Agent als MCP-Client](images/platform-coding-agent.png)
+
+Fachbereiche bringen Wissen über das Wissensportal oder Confluence ein.
+Mitarbeitende fragen im Chat. Ein Coding Agent meldet sich bei Entra ID an und
+ruft Weave-Tools per MCP auf; Weave-Tools sucht über Weave-Retrieval nur in den
+Wissensbereichen, die die angemeldete Person sehen darf. Vektorgrafik und
+HTML-Fassung liegen im Repository unter
+[docs/diagrams](https://github.com/bl0rb/Weave/tree/main/docs/diagrams).
 
 ## So funktioniert die Anmeldung
 

@@ -11,7 +11,7 @@
 
 **Betrieb**
 - [[Betrieb]]
-- [[MCP-mit-SSO-einrichten]]
+- [[MCP-mit-SSO-einrichten]] · [[EN|MCP-SSO-Setup]]
 - [[Haeufige-Fragen]]
 
 ---
